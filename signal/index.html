@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal or</title>
 <meta name="claude:search" content="Tableau de bord d'apprentissage pour l'or (XAU/USD) dans le style d'un terminal de trading futuriste : un réseau de neurones animé relie onze indicateurs techniques à trois familles puis à un score achat/vente, en M15 et H1. Horloges des sessions Tokyo, Londres, New York, bandeau des marchés, barres « pourquoi », journal de trades fictifs et résultats du test sur le passé. Fond bleu nuit, lignes cyan et ambre lumineuses.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#040b1f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -359,6 +363,8 @@ $('tabs').addEventListener('click', e => {
 onglets();
 horloges(); setInterval(horloges, 30000);
 charger(); setInterval(charger, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) charger(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
 </body>
