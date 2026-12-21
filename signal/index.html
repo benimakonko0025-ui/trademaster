@@ -84,7 +84,7 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 <section style="order:1">
   <div class="tabs" id="tabs"></div>
   <div class="panel">
-    <svg id="net" viewBox="0 0 660 560" role="img" aria-label="Réseau : les indicateurs passent par trois familles puis donnent le score achat ou vente"></svg>
+    <svg id="net" viewBox="0 0 660 585" role="img" aria-label="Réseau : les indicateurs passent par trois familles puis donnent le score achat ou vente"></svg>
     <div class="legend"><span><i style="background:var(--achat)"></i>pousse vers l'achat</span><span><i style="background:var(--vente)"></i>pousse vers la vente</span><span>épaisseur = force du signal</span></div>
     <p class="mut" id="detail" style="margin:8px 0 0"></p>
     <p class="mut" id="test" style="margin:6px 0 0;border-top:1px solid var(--line);padding-top:8px"></p>
@@ -296,9 +296,9 @@ function reseau(b){
       <text x="${xO}" y="${o.y - (fort ? 44 : 34)}" text-anchor="middle" font-size="16" font-weight="600" fill="${o.c}">${o.nom}</text>
       <text x="${xO}" y="${o.y + (fort ? 72 : 58)}" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="${fort ? 42 : 30}" font-weight="700" fill="${fort ? '#fff' : '#8ea6d8'}">${String(o.p).replace('.', ',')} %</text>`;
   });
-  s += `<text x="${xI}" y="552" text-anchor="middle" font-size="12" fill="#8ea6d8">ENTRÉES · ${n}</text>
-    <text x="${xF}" y="552" text-anchor="middle" font-size="12" fill="#8ea6d8">COUCHE · 3 familles</text>
-    <text x="${xO}" y="552" text-anchor="middle" font-size="12" fill="#8ea6d8">SORTIE</text>`;
+  s += `<text x="${xI}" y="580" text-anchor="middle" font-size="12" fill="#8ea6d8">ENTRÉES · ${n}</text>
+    <text x="${xF}" y="580" text-anchor="middle" font-size="12" fill="#8ea6d8">COUCHE · 3 familles</text>
+    <text x="${xO}" y="580" text-anchor="middle" font-size="12" fill="#8ea6d8">SORTIE</text>`;
   svg.innerHTML = s;
 }
 
