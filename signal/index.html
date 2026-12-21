@@ -81,6 +81,13 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
 .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 </style>
+<section style="order:0">
+  <h2>Graphique du marché en direct</h2>
+  <div class="panel" style="padding:6px">
+    <div id="tvbox" style="height:min(62vh,460px);border-radius:10px;overflow:hidden"><div id="tv" style="height:100%"></div></div>
+  </div>
+  <p class="mut" style="margin:6px 0 0">Graphique TradingView en temps réel. Le prix peut différer de quelques centimes de celui de ton courtier MT5. L'unité de temps suit les boutons ci-dessous.</p>
+</section>
 <section style="order:1">
   <div class="tabs" id="tabs"></div>
   <div class="panel">
@@ -303,8 +310,30 @@ function reseau(b){
   svg.innerHTML = s;
 }
 
+const TV_SYM = {'XAU/USD':'OANDA:XAUUSD','EUR/USD':'OANDA:EURUSD','BTC/USD':'BITSTAMP:BTCUSD'};
+const TV_UT = {m5:'5', m15:'15', m30:'30', h1:'60', h4:'240', d1:'D'};
+let tvCle = '', tvCharge = null;
+function chargerTV(){
+  if (window.TradingView) return Promise.resolve();
+  if (!tvCharge) tvCharge = new Promise((ok, ko) => {
+    const sc = document.createElement('script'); sc.src = 'https://s3.tradingview.com/tv.js';
+    sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc);
+  });
+  return tvCharge;
+}
+function graphique(){
+  const cle = sel + '|' + ut; if (cle === tvCle) return; tvCle = cle;
+  chargerTV().then(() => {
+    $('tvbox').innerHTML = '<div id="tv" style="height:100%"></div>';
+    new TradingView.widget({container_id:'tv', symbol:TV_SYM[sel] || 'OANDA:XAUUSD', interval:TV_UT[ut] || '15',
+      autosize:true, theme:'dark', style:'1', locale:'fr', timezone:'Africa/Lagos', toolbar_bg:'#0a1838',
+      hide_side_toolbar:true, allow_symbol_change:false, withdateranges:false, save_image:false,
+      studies:['MAExp@tv-basicstudies']});
+  }).catch(() => { tvCle = ''; $('tvbox').innerHTML = '<p class="mut" style="padding:16px">Le graphique n’a pas pu se charger (connexion ?). Il réessaiera à la prochaine mise à jour.</p>'; });
+}
 function rendu(){
   if (!data) return;
+  graphique();
   const b = data[ut]; if (!b) return;
   reseau(b);
   $('test').textContent = sel === 'XAU/USD' ? (TESTS[ut] || '') : (TEST_ACTIF[sel] || '');
