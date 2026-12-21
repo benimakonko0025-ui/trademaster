@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal or</title>
+<meta name="claude:search" content="Tableau de bord d'apprentissage pour l'or (XAU/USD) dans le style d'un terminal de trading futuriste : un réseau de neurones animé relie onze indicateurs techniques à trois familles puis à un score achat/vente, en M15 et H1. Horloges des sessions Tokyo, Londres, New York, bandeau des marchés, barres « pourquoi », journal de trades fictifs et résultats du test sur le passé. Fond bleu nuit, lignes cyan et ambre lumineuses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040b1f;--panel:#0a1838;--panel2:#0d1f48;--ink:#e8f0ff;--mut:#8ea6d8;--line:#1c3466;--achat:#38d0ff;--vente:#ffb547;--or:#f2c94c;--glow:0 0 18px #38d0ff55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0f2a66 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Rajdhani,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:24px;letter-spacing:.02em;margin-bottom:10px}
+section{max-width:980px;margin:0 auto;padding:14px 14px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:inset 0 1px 0 #ffffff0d}
+.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tag{background:linear-gradient(90deg,#6a3df0,#38d0ff);color:#fff;font:700 15px Rajdhani,sans-serif;letter-spacing:.06em;padding:5px 12px;border-radius:6px}
+.clocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.clock{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.clock b{display:block;font:700 22px Rajdhani,sans-serif}
+.clock span{font-size:12px;color:var(--mut)}
+.clock.on{border-color:#38d0ff88;box-shadow:var(--glow)}
+.clock .st{font-size:12px;font-weight:600}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:14px}
+.head h1{font-size:clamp(30px,7vw,44px)}
+.prix{font:700 clamp(36px,10vw,56px)/1 Rajdhani,sans-serif;color:var(--or);text-shadow:0 0 22px #f2c94c55}
+</style>
+<section>
+  <div class="top">
+    <span class="tag">LE RÉSEAU NEURONAL · OR</span>
+    <span class="mut" id="maj">Chargement des données…</span>
+  </div>
+  <div class="clocks" id="clocks"></div>
+  <div class="head">
+    <h1>XAU/USD</h1>
+    <div class="prix" id="prix">…</div>
+  </div>
+  <p class="mut" style="margin:6px 0 0">Outil d'apprentissage · trades fictifs · pas un conseil d'investissement</p>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tabs button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:700 17px Rajdhani,sans-serif;letter-spacing:.04em;cursor:pointer}
+.tabs button[aria-pressed=true]{color:#fff;border-color:#38d0ff;box-shadow:var(--glow)}
+#net{width:100%;height:auto;display:block}
+#net text{font-family:Inter,sans-serif}
+.flow{stroke-dasharray:5 13;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style>
+<section>
+  <div class="tabs" id="tabs"></div>
+  <div class="panel">
+    <svg id="net" viewBox="0 0 660 560" role="img" aria-label="Réseau : les indicateurs passent par trois familles puis donnent le score achat ou vente"></svg>
+    <div class="legend"><span><i style="background:var(--achat)"></i>pousse vers l'achat</span><span><i style="background:var(--vente)"></i>pousse vers la vente</span><span>épaisseur = force du signal</span></div>
+    <p class="mut" id="detail" style="margin:8px 0 0"></p>
+    <p class="mut" id="test" style="margin:6px 0 0;border-top:1px solid var(--line);padding-top:8px"></p>
+  </div>
+</section>
+
+<style>
+.conf{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:520px){.conf{grid-template-columns:minmax(0,1fr)}}
+.ring{position:relative;width:10em;height:10em;margin:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:700 44px Rajdhani,sans-serif;line-height:1}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.dec div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.dec b{display:block;font:700 22px Rajdhani,sans-serif;letter-spacing:.04em}
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ck li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;align-items:start;font-size:14px}
+.ck i{font-style:normal;font-weight:700;font-size:16px}
+.ck small{color:var(--mut);white-space:nowrap}
+.v2{font-size:11px;border:1px solid var(--mut);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mut)}
+.cons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+@media(max-width:520px){.cons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cons div{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}
+.cons b{display:block;font:700 18px Rajdhani,sans-serif}
+</style>
+<section>
+  <h2>Score de confiance : trader ou refuser ?</h2>
+  <div class="panel">
+    <div class="conf">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff14" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#38d0ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg>
+        <div><b id="pts">…</b><span class="mut">/ 100</span><span id="sensC" style="font:700 16px Rajdhani,sans-serif;letter-spacing:.05em"></span></div></div>
+      <div>
+        <div class="dec"><div>Règle V2 (testée)<b id="d2">…</b></div><div>V2 + confiance ≥ 80<b id="d80">…</b></div></div>
+        <ul class="ck" id="ck"></ul>
+      </div>
+    </div>
+    <p class="mut" style="margin:10px 0 0"><span class="v2">V2</span> = condition obligatoire de la règle testée. Les autres ajoutent des points. Si une condition V2 manque, le trade est <b>refusé</b>.</p>
+    <h3 style="font:700 18px Rajdhani,sans-serif;margin:16px 0 0;letter-spacing:.03em">Les unités de temps se confrontent</h3>
+    <div class="cons" id="cons"></div>
+  </div>
+</section>
+
+<style>
+.why{display:grid;gap:2px}
+.ind{border-bottom:1px solid var(--line)}
+.ind:last-child{border:0}
+.ind summary{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:9px 0;cursor:pointer;list-style:none;min-height:44px}
+.ind summary::-webkit-details-marker{display:none}
+.track{position:relative;height:12px;background:#ffffff0f;border-radius:3px}
+.track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.fill{position:absolute;top:0;bottom:0;border-radius:3px}
+.val{text-align:right;font:700 17px Rajdhani,sans-serif;font-variant-numeric:tabular-nums}
+.ind p{margin:0 0 10px;color:var(--mut);font-size:15px}
+</style>
+<section>
+  <h2>Pourquoi ce score</h2>
+  <p class="mut" style="margin-top:0">Chaque barre = ce que dit un indicateur. Touche-le pour comprendre ce qu'il mesure.</p>
+  <div class="panel why" id="inds"></div>
+</section>
+
+<style>
+.signal{font:700 30px Rajdhani,sans-serif;letter-spacing:.04em}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px;margin-top:12px}
+.kv div{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.kv b{display:block;font:700 21px Rajdhani,sans-serif;color:var(--ink)}
+</style>
+<section>
+  <h2>Sortie du réseau : la règle V2 en direct</h2>
+  <div class="panel">
+    <p class="mut" style="margin-top:0">Achat si score H1 ≥ 60 % + tendance de fond haussière (EMA 200) + ADX &gt; 20. Vente dans le cas inverse. Stop à 1,5 ATR, objectif à 3 ATR. Trades <b>fictifs</b> : rien n'est envoyé à MT5.</p>
+    <div>Décision sur la dernière bougie H1 : <span class="signal" id="sig">…</span></div>
+    <div id="ouvert"></div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.stats b{display:block;font:700 26px Rajdhani,sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+</style>
+<section>
+  <h2>Performance en direct des deux règles</h2>
+  <div class="panel" style="overflow-x:auto;margin-bottom:10px">
+    <table><thead><tr><th>Règle</th><th>Trades</th><th>Réussite</th><th>Facteur profit</th><th>Total</th></tr></thead><tbody id="perf"></tbody></table>
+  </div>
+  <p class="mut" style="margin-top:0">Facteur profit = gains ÷ pertes. Au-dessus de 1, la règle gagne plus qu'elle ne perd.</p>
+  <h3 style="font:700 18px Rajdhani,sans-serif;margin:16px 0 8px;letter-spacing:.03em">Journal de la règle V2</h3>
+  <div class="stats">
+    <div><b id="nT">0</b><span>terminés</span></div>
+    <div><b id="nG" style="color:var(--achat)">0</b><span>gagnés</span></div>
+    <div><b id="nP" style="color:var(--vente)">0</b><span>perdus</span></div>
+    <div><b id="nR">0</b><span>total en R</span></div>
+  </div>
+  <div class="panel" style="overflow-x:auto">
+    <table><thead><tr><th>Date</th><th>Sens</th><th>Entrée</th><th>Résultat</th></tr></thead><tbody id="jr"></tbody></table>
+  </div>
+  <p class="mut">R = la mise risquée. +2 R veut dire « gagné deux fois ce qu'on risquait ». Il faudra plusieurs mois pour juger la règle.</p>
+</section>
+
+<style>
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.bar{height:14px;border-radius:3px;background:var(--vente);box-shadow:0 0 12px #ffb54755}
+.row b{font:700 19px Rajdhani,sans-serif;text-align:right}
+</style>
+<section>
+  <h2>Le test sur le passé : ni magique, ni prouvé</h2>
+  <div class="panel">
+    <p class="mut" style="margin:0">Mai à octobre 2026, bougies H1, frais compris. Résultat total en R.</p>
+    <div class="row"><span>Score seul</span><div class="bar" style="width:100%"></div><b>−29 R</b></div>
+    <div class="row"><span>Règle V2</span><div class="bar" style="width:23%"></div><b>−7 R</b></div>
+    <div class="row"><span>V2 + conf. ≥ 80</span><div class="bar" style="width:7%;background:var(--achat);box-shadow:0 0 12px #38d0ff55"></div><b>+2 R</b></div>
+    <p class="mut" style="margin:0">Vérification sur novembre-décembre (jamais vue avant) : V2 en H1 fait <b style="color:var(--ink)">+5 R sur 54 trades</b>, trop peu pour conclure ; en M15, elle perd (−13 R). Avec confiance ≥ 80 : <b style="color:var(--ink)">+7 R sur 43 trades</b>. Mieux, mais encore fragile (avec un seuil de 70, c'était moins bien). Les deux journaux continuent le test en direct, sans risquer d'argent.</p>
+  </div>
+</section>
+
+<style>
+.ticker{position:sticky;bottom:0;background:#030918ee;border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;backdrop-filter:blur(6px)}
+.ticker div{display:inline-block;padding:10px 0;animation:defile 40s linear infinite}
+.ticker span{margin:0 18px;font:600 15px Rajdhani,sans-serif;letter-spacing:.03em}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+footer{color:var(--mut);font-size:13px;text-align:center}
+</style>
+<footer><section>Les scores sont des calculs sur les prix (Twelve Data) et ne prédisent pas l'avenir. Aucun ordre n'est passé. Ne risque jamais l'argent dont tu as besoin.</section></footer>
+<div class="ticker" aria-label="Bandeau des marchés"><div id="tick"></div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date = s => new Date(s.endsWith('Z') ? s : s.replace(' ', 'T') + 'Z');
+const heure = s => date(s).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+const A = '#38d0ff', V = '#ffb547';
+let data = null, ut = 'm15';
+const UTS = [['m5','M5','5 min'],['m15','M15','15 min'],['m30','M30','30 min'],['h1','H1','1 heure'],['h4','H4','4 heures'],['d1','D1','1 jour']];
+const TESTS = {  // test sur le passé, frais compris (en R = mise risquée)
+  m5:'Test du 04/12 au 21/12 : score seul −110 R sur 470 trades, règle V2 −41 R. Trop de bruit et de frais : le pire de tous.',
+  m15:'Test du 30/10 au 21/12 : score seul −44 R sur 508 trades, règle V2 −13 R.',
+  m30:'Test du 30/10 au 21/12 : score seul −27 R sur 263 trades, règle V2 −20 R.',
+  h1:'Test du 27/05 au 21/12 : score seul −29 R sur 601 trades, règle V2 −1 R (presque à l’équilibre).',
+  h4:'Test du 27/05 au 21/12 : score seul −4 R sur 146 trades, règle V2 +6 R sur 49 trades : le meilleur, mais trop peu de trades pour conclure.',
+  d1:'Pas assez d’historique pour tester le D1 (environ 200 bougies). À lire comme la tendance de fond.'};
+
+const VILLES = [['Kinshasa','Africa/Kinshasa',null],['Tokyo','Asia/Tokyo','Tokyo'],['Londres','Europe/London','Londres'],['New York','America/New_York','New York']];
+function horloges(){
+  const now = new Date();
+  $('clocks').innerHTML = VILLES.map(([nom, tz, cle]) => {
+    const h = now.toLocaleTimeString('fr-FR', {timeZone:tz, hour:'2-digit', minute:'2-digit'});
+    const on = cle && data?.sessions?.[cle];
+    const st = cle ? (on ? '<span class="st" style="color:var(--achat)">● ouverte</span>' : '<span class="st">fermée</span>') : '<span class="st">chez toi</span>';
+    return `<div class="clock ${on?'on':''}"><span>${nom}</span><b>${h}</b>${st}</div>`;
+  }).join('');
+}
+
+function reseau(b){
+  const svg = $('net'), comp = data.composition, ind = Object.fromEntries(b.indicateurs.map(i => [i.nom, i.valeur]));
+  const noms = b.indicateurs.map(i => i.nom), n = noms.length;
+  const yI = i => 30 + i * (500 / (n - 1)), xI = 175;
+  const fams = Object.keys(comp), yF = k => 130 + k * 150, xF = 380;
+  const out = [{nom:'ACHAT', p:b.achat, y:185, c:A}, {nom:'VENTE', p:+(100 - b.achat).toFixed(1), y:375, c:V}], xO = 560;
+  let s = '<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  // liaisons de décor : tout est relié à tout, très léger
+  noms.forEach((_, i) => fams.forEach((_, k) => s += `<line x1="${xI}" y1="${yI(i)}" x2="${xF}" y2="${yF(k)}" stroke="#5a7cc4" stroke-opacity=".12"/>`));
+  // vraies liaisons : indicateur -> sa famille
+  fams.forEach((f, k) => comp[f].forEach(nm => {
+    const i = noms.indexOf(nm); if (i < 0) return;
+    const v = ind[nm], c = v >= 0 ? A : V, w = 1 + Math.abs(v) * 5;
+    s += `<line x1="${xI}" y1="${yI(i)}" x2="${xF}" y2="${yF(k)}" stroke="${c}" stroke-width="${w}" stroke-opacity=".75" class="flow" filter="url(#g)"/>`;
+  }));
+  // familles -> sorties
+  fams.forEach((f, k) => out.forEach(o => {
+    const v = b.familles[f], vers = (o.nom === 'ACHAT') === (v >= 0);
+    s += `<line x1="${xF}" y1="${yF(k)}" x2="${xO}" y2="${o.y}" stroke="${o.c}" stroke-width="${vers ? 1.5 + Math.abs(v) * 9 : 1}" stroke-opacity="${vers ? .85 : .15}" ${vers ? 'class="flow" filter="url(#g)"' : ''}/>`;
+  }));
+  // neurones d'entrée
+  noms.forEach((nm, i) => {
+    const v = ind[nm], c = v >= 0 ? A : V;
+    s += `<text x="${xI - 16}" y="${yI(i) + 5}" text-anchor="end" font-size="17" fill="#cfe0ff">${esc(nm)}</text>
+      <text x="${xI - 16}" y="${yI(i) + 21}" text-anchor="end" font-size="12" fill="${c}">${v > 0 ? '+' : ''}${v.toFixed(2)}</text>
+      <circle cx="${xI}" cy="${yI(i)}" r="${5 + Math.abs(v) * 5}" fill="${c}" filter="url(#g)"/>`;
+  });
+  // couche cachée : les familles
+  fams.forEach((f, k) => {
+    const v = b.familles[f], c = v >= 0 ? A : V;
+    s += `<circle cx="${xF}" cy="${yF(k)}" r="22" fill="#0a1838" stroke="${c}" stroke-width="3" filter="url(#g)" class="pulse"/>
+      <text x="${xF}" y="${yF(k) - 32}" text-anchor="middle" font-size="16" font-weight="600" fill="#cfe0ff">${esc(f)}</text>
+      <text x="${xF}" y="${yF(k) + 6}" text-anchor="middle" font-size="14" font-weight="600" fill="${c}">${v > 0 ? '+' : ''}${v.toFixed(2)}</text>`;
+  });
+  // sorties
+  const gagne = b.achat >= 50 ? 'ACHAT' : 'VENTE';
+  out.forEach(o => {
+    const fort = o.nom === gagne;
+    s += `<circle cx="${xO}" cy="${o.y}" r="${fort ? 30 : 20}" fill="${fort ? o.c : '#0a1838'}" stroke="${o.c}" stroke-width="3" filter="url(#g)" ${fort ? 'class="pulse"' : ''}/>
+      <text x="${xO}" y="${o.y - (fort ? 44 : 34)}" text-anchor="middle" font-size="16" font-weight="600" fill="${o.c}">${o.nom}</text>
+      <text x="${xO}" y="${o.y + (fort ? 72 : 58)}" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="${fort ? 42 : 30}" font-weight="700" fill="${fort ? '#fff' : '#8ea6d8'}">${String(o.p).replace('.', ',')} %</text>`;
+  });
+  s += `<text x="${xI}" y="552" text-anchor="middle" font-size="12" fill="#8ea6d8">ENTRÉES · ${n}</text>
+    <text x="${xF}" y="552" text-anchor="middle" font-size="12" fill="#8ea6d8">COUCHE · 3 familles</text>
+    <text x="${xO}" y="552" text-anchor="middle" font-size="12" fill="#8ea6d8">SORTIE</text>`;
+  svg.innerHTML = s;
+}
+
+function rendu(){
+  if (!data) return;
+  const b = data[ut]; if (!b) return;
+  reseau(b);
+  $('test').textContent = TESTS[ut] || '';
+  $('detail').textContent = `Bougie fermée de ${heure(b.bougie)} · RSI ${b.rsi} · ADX ${b.adx} · ATR ${b.atr} $ · Le score = moyenne des ${b.indicateurs.length} entrées, sans poids caché.`;
+  $('inds').innerHTML = b.indicateurs.map(i => {
+    const w = Math.abs(i.valeur) * 50, pos = i.valeur >= 0, c = pos ? 'var(--achat)' : 'var(--vente)';
+    return `<details class="ind"><summary><span>${esc(i.nom)}</span>
+      <div class="track"><div class="fill" style="${pos?'left:50%':'right:50%'};width:${w}%;background:${c};box-shadow:0 0 10px ${c}"></div></div>
+      <span class="val" style="color:${c}">${i.valeur>0?'+':''}${i.valeur.toFixed(2)}</span></summary>
+      <p>${esc(i.aide)}</p></details>`;
+  }).join('');
+}
+
+function stats(j){
+  const f = (j || []).filter(t => t.statut !== 'ouvert'), g = f.filter(t => t.R > 0), p = f.filter(t => t.R <= 0);
+  const sg = g.reduce((s,t) => s + t.R, 0), sp = -p.reduce((s,t) => s + t.R, 0), tot = sg - sp;
+  return {n: f.length, reu: f.length ? Math.round(100 * g.length / f.length) + ' %' : '—',
+    fp: sp ? (sg / sp).toFixed(2) : (sg ? '∞' : '—'), tot: (tot > 0 ? '+' : '') + tot.toFixed(1) + ' R'};
+}
+function confiance(d){
+  const c = d.confiance; if (!c) return;
+  const col = c.sens === 'ACHAT' ? A : V;
+  $('pts').textContent = c.points; $('sensC').textContent = c.sens; $('sensC').style.color = col;
+  $('arc').setAttribute('stroke', col); $('arc').setAttribute('stroke-dasharray', `${(c.points * 3.267).toFixed(1)} 327`);
+  for (const [id, v] of [['d2', c.decision_v2], ['d80', c.decision_80]]) {
+    $(id).textContent = v; $(id).style.color = v === 'ACHAT' ? A : v === 'VENTE' ? V : 'var(--mut)';
+  }
+  $('ck').innerHTML = c.conditions.map(x => `<li><i style="color:${x.ok ? A : '#ff5d73'}">${x.ok ? '✓' : '✗'}</i>
+    <span>${esc(x.texte)}${x.v2 ? '<span class="v2">V2</span>' : ''}</span><small>${x.ok ? '+' + x.points : '0'} pts</small></li>`).join('');
+  $('cons').innerHTML = UTS.filter(([k]) => d[k]).map(([k, lab]) => {
+    const a = d[k].achat, s = a >= 50 ? 'Achat' : 'Vente', p = a >= 50 ? a : +(100 - a).toFixed(1);
+    return `<div>${lab}<b style="color:${a >= 50 ? A : V}">${s}</b>${String(p).replace('.', ',')} %</div>`;
+  }).join('');
+}
+
+function afficher(d){
+  data = d;
+  confiance(d);
+  $('perf').innerHTML = [['Règle V2', d.journal], ['V2 + confiance ≥ 80', d.journal80]].map(([n, j]) => {
+    const s = stats(j); return `<tr><td>${n}</td><td>${s.n}</td><td>${s.reu}</td><td>${s.fp}</td><td>${s.tot}</td></tr>`;
+  }).join('');
+  $('prix').textContent = d.prix ? d.prix.toLocaleString('fr-FR', {minimumFractionDigits:2}) + ' $' : '—';
+  $('maj').textContent = `Mis à jour ${heure(d.maj)} · marché ${d.marche}`;
+  horloges();
+  const s = d.regle.signal;
+  $('sig').textContent = s; $('sig').style.color = s === 'ACHAT' ? A : s === 'VENTE' ? V : 'var(--mut)';
+  const j = d.journal || [], o = j.find(t => t.statut === 'ouvert');
+  $('ouvert').innerHTML = o ? `<div class="kv">
+      <div>Trade fictif en cours<b style="color:${o.sens>0?A:V}">${o.sens>0?'Achat':'Vente'}</b></div>
+      <div>Entrée<b>${o.entree}</b></div><div>Stop<b>${o.sl}</b></div><div>Objectif<b>${o.tp}</b></div></div>`
+    : '<p class="mut">Aucun trade fictif en cours.</p>';
+  const f = j.filter(t => t.statut !== 'ouvert'), tot = f.reduce((s,t) => s + (t.R||0), 0);
+  $('nT').textContent = f.length;
+  $('nG').textContent = f.filter(t => t.R > 0).length;
+  $('nP').textContent = f.filter(t => t.R <= 0).length;
+  $('nR').textContent = (tot > 0 ? '+' : '') + tot.toFixed(1);
+  $('jr').innerHTML = j.slice().reverse().slice(0, 30).map(t => `<tr><td>${heure(t.date)}</td>
+    <td style="color:${t.sens>0?A:V}">${t.sens>0?'Achat':'Vente'}</td><td>${t.entree}</td>
+    <td>${t.statut === 'ouvert' ? 'en cours' : esc(t.statut) + ' (' + (t.R>0?'+':'') + t.R + ' R)'}</td></tr>`).join('')
+    || '<tr><td colspan="4" class="mut">Pas encore de trade. La règle attend un signal net.</td></tr>';
+  const m = [{symbole:'XAU/USD', prix:d.prix, variation:null}, ...(d.marches || [])];
+  const item = x => `<span>${esc(x.symbole)} <b style="color:var(--ink)">${Number(x.prix).toLocaleString('fr-FR')}</b>${x.variation == null ? '' :
+    ` <b style="color:${x.variation >= 0 ? A : V}">${x.variation > 0 ? '+' : ''}${x.variation} %</b>`}</span>`;
+  const ligne = m.map(item).join('');
+  $('tick').innerHTML = ligne + ligne + ligne + ligne;
+  onglets();
+  rendu();
+}
+
+async function charger(){
+  try {
+    const r = await fetch('score.json?t=' + Date.now(), {cache:'no-store'});
+    afficher(await r.json());
+  } catch (e) { $('maj').textContent = 'Données indisponibles pour le moment. Nouvel essai dans une minute.'; }
+}
+
+function onglets(){
+  $('tabs').innerHTML = UTS.map(([k, c, l]) => `<button data-k="${k}" aria-pressed="${k === ut}" title="${l}" ${data && !data[k] ? 'disabled' : ''}>${c}</button>`).join('');
+}
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  ut = b.dataset.k; onglets(); rendu();
+});
+onglets();
+horloges(); setInterval(horloges, 30000);
+charger(); setInterval(charger, 60000);
+}
+</script>
+</body>
+</html>
