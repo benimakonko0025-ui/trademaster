@@ -50,6 +50,17 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
   </div>
   <p class="mut" style="margin:6px 0 0">Outil d'apprentissage · trades fictifs · pas un conseil d'investissement</p>
 </section>
+<style>
+.duo{display:flex;flex-direction:column}.col{display:contents}
+@media(min-width:1100px){
+ .duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 8px;max-width:1400px;margin:0 auto;align-items:start}
+ .col{display:block}.col section{max-width:none}
+ header section,body>section,footer section{max-width:1400px}
+ #net{max-height:72vh}
+}
+</style>
+<main class="duo">
+<div class="col">
 
 <style>
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
@@ -65,7 +76,7 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
 .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 </style>
-<section>
+<section style="order:1">
   <div class="tabs" id="tabs"></div>
   <div class="panel">
     <svg id="net" viewBox="0 0 660 560" role="img" aria-label="Réseau : les indicateurs passent par trois familles puis donnent le score achat ou vente"></svg>
@@ -74,6 +85,42 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
     <p class="mut" id="test" style="margin:6px 0 0;border-top:1px solid var(--line);padding-top:8px"></p>
   </div>
 </section>
+
+<style>
+.why{display:grid;gap:2px}
+.ind{border-bottom:1px solid var(--line)}
+.ind:last-child{border:0}
+.ind summary{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:9px 0;cursor:pointer;list-style:none;min-height:44px}
+.ind summary::-webkit-details-marker{display:none}
+.track{position:relative;height:12px;background:#ffffff0f;border-radius:3px}
+.track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.fill{position:absolute;top:0;bottom:0;border-radius:3px}
+.val{text-align:right;font:700 17px Rajdhani,sans-serif;font-variant-numeric:tabular-nums}
+.ind p{margin:0 0 10px;color:var(--mut);font-size:15px}
+</style>
+<section style="order:3">
+  <h2>Pourquoi ce score</h2>
+  <p class="mut" style="margin-top:0">Chaque barre = ce que dit un indicateur. Touche-le pour comprendre ce qu'il mesure.</p>
+  <div class="panel why" id="inds"></div>
+</section>
+
+<style>
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.bar{height:14px;border-radius:3px;background:var(--vente);box-shadow:0 0 12px #ffb54755}
+.row b{font:700 19px Rajdhani,sans-serif;text-align:right}
+</style>
+<section style="order:6">
+  <h2>Le test sur le passé : ni magique, ni prouvé</h2>
+  <div class="panel">
+    <p class="mut" style="margin:0">Mai à octobre 2026, bougies H1, frais compris. Résultat total en R.</p>
+    <div class="row"><span>Score seul</span><div class="bar" style="width:100%"></div><b>−29 R</b></div>
+    <div class="row"><span>Règle V2</span><div class="bar" style="width:23%"></div><b>−7 R</b></div>
+    <div class="row"><span>V2 + conf. ≥ 80</span><div class="bar" style="width:7%;background:var(--achat);box-shadow:0 0 12px #38d0ff55"></div><b>+2 R</b></div>
+    <p class="mut" style="margin:0">Vérification sur novembre-décembre (jamais vue avant) : V2 en H1 fait <b style="color:var(--ink)">+5 R sur 54 trades</b>, trop peu pour conclure ; en M15, elle perd (−13 R). Avec confiance ≥ 80 : <b style="color:var(--ink)">+7 R sur 43 trades</b>. Mieux, mais encore fragile (avec un seuil de 70, c'était moins bien). Les deux journaux continuent le test en direct, sans risquer d'argent.</p>
+  </div>
+</section>
+</div>
+<div class="col">
 
 <style>
 .conf{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;align-items:center}
@@ -95,7 +142,7 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 .cons div{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}
 .cons b{display:block;font:700 18px Rajdhani,sans-serif}
 </style>
-<section>
+<section style="order:2">
   <h2>Score de confiance : trader ou refuser ?</h2>
   <div class="panel">
     <div class="conf">
@@ -113,30 +160,12 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 </section>
 
 <style>
-.why{display:grid;gap:2px}
-.ind{border-bottom:1px solid var(--line)}
-.ind:last-child{border:0}
-.ind summary{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:9px 0;cursor:pointer;list-style:none;min-height:44px}
-.ind summary::-webkit-details-marker{display:none}
-.track{position:relative;height:12px;background:#ffffff0f;border-radius:3px}
-.track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
-.fill{position:absolute;top:0;bottom:0;border-radius:3px}
-.val{text-align:right;font:700 17px Rajdhani,sans-serif;font-variant-numeric:tabular-nums}
-.ind p{margin:0 0 10px;color:var(--mut);font-size:15px}
-</style>
-<section>
-  <h2>Pourquoi ce score</h2>
-  <p class="mut" style="margin-top:0">Chaque barre = ce que dit un indicateur. Touche-le pour comprendre ce qu'il mesure.</p>
-  <div class="panel why" id="inds"></div>
-</section>
-
-<style>
 .signal{font:700 30px Rajdhani,sans-serif;letter-spacing:.04em}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px;margin-top:12px}
 .kv div{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}
 .kv b{display:block;font:700 21px Rajdhani,sans-serif;color:var(--ink)}
 </style>
-<section>
+<section style="order:4">
   <h2>Sortie du réseau : la règle V2 en direct</h2>
   <div class="panel">
     <p class="mut" style="margin-top:0">Achat si score H1 ≥ 60 % + tendance de fond haussière (EMA 200) + ADX &gt; 20. Vente dans le cas inverse. Stop à 1,5 ATR, objectif à 3 ATR. Trades <b>fictifs</b> : rien n'est envoyé à MT5.</p>
@@ -154,7 +183,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--mut);font-weight:600}
 </style>
-<section>
+<section style="order:5">
   <h2>Performance en direct des deux règles</h2>
   <div class="panel" style="overflow-x:auto;margin-bottom:10px">
     <table><thead><tr><th>Règle</th><th>Trades</th><th>Réussite</th><th>Facteur profit</th><th>Total</th></tr></thead><tbody id="perf"></tbody></table>
@@ -172,22 +201,8 @@ th{color:var(--mut);font-weight:600}
   </div>
   <p class="mut">R = la mise risquée. +2 R veut dire « gagné deux fois ce qu'on risquait ». Il faudra plusieurs mois pour juger la règle.</p>
 </section>
-
-<style>
-.row{display:grid;grid-template-columns:8em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
-.bar{height:14px;border-radius:3px;background:var(--vente);box-shadow:0 0 12px #ffb54755}
-.row b{font:700 19px Rajdhani,sans-serif;text-align:right}
-</style>
-<section>
-  <h2>Le test sur le passé : ni magique, ni prouvé</h2>
-  <div class="panel">
-    <p class="mut" style="margin:0">Mai à octobre 2026, bougies H1, frais compris. Résultat total en R.</p>
-    <div class="row"><span>Score seul</span><div class="bar" style="width:100%"></div><b>−29 R</b></div>
-    <div class="row"><span>Règle V2</span><div class="bar" style="width:23%"></div><b>−7 R</b></div>
-    <div class="row"><span>V2 + conf. ≥ 80</span><div class="bar" style="width:7%;background:var(--achat);box-shadow:0 0 12px #38d0ff55"></div><b>+2 R</b></div>
-    <p class="mut" style="margin:0">Vérification sur novembre-décembre (jamais vue avant) : V2 en H1 fait <b style="color:var(--ink)">+5 R sur 54 trades</b>, trop peu pour conclure ; en M15, elle perd (−13 R). Avec confiance ≥ 80 : <b style="color:var(--ink)">+7 R sur 43 trades</b>. Mieux, mais encore fragile (avec un seuil de 70, c'était moins bien). Les deux journaux continuent le test en direct, sans risquer d'argent.</p>
-  </div>
-</section>
+</div>
+</main>
 
 <style>
 .ticker{position:sticky;bottom:0;background:#030918ee;border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;backdrop-filter:blur(6px)}
