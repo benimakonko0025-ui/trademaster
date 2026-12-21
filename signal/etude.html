@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Étude · Signal or</title>
+<meta name="claude:search" content="Page d'entraînement pour étudier un marché : grand graphique TradingView en direct (or, EUR/USD, bitcoin) avec outils de dessin pour tracer sommets, creux, supports et résistances, et une liste d'exercices à cocher avec des notes. Style terminal bleu nuit.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#040b1f">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040b1f;--panel:#0a1838;--panel2:#0d1f48;--ink:#e8f0ff;--mut:#8ea6d8;--line:#1c3466;--achat:#38d0ff;--vente:#ffb547;--or:#f2c94c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rajdhani,Inter,sans-serif;line-height:1.05;margin:0}
+section{max-width:1400px;margin:0 auto;padding:12px 14px}
+.mut{color:var(--mut);font-size:14px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top h1{font-size:clamp(28px,7vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px Rajdhani,sans-serif;letter-spacing:.03em;text-decoration:none}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.chips.ut{grid-template-columns:repeat(6,minmax(0,1fr))}
+.chips button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:700 16px Rajdhani,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{color:#fff;border-color:var(--or)}
+.chips.ut button[aria-pressed=true]{border-color:var(--achat)}
+</style>
+<section>
+  <div class="top">
+    <h1>Étude du marché ✏️</h1>
+    <a class="btn" href="./">← Tableau de bord</a>
+  </div>
+  <div class="chips" id="actifs"></div>
+  <div class="chips ut" id="uts"></div>
+</section>
+
+<style>
+.duo{display:grid;gap:0;max-width:1400px;margin:0 auto}
+@media(min-width:1100px){.duo{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
+#tvbox{height:min(72vh,620px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+</style>
+<div class="duo">
+<section>
+  <div id="tvbox"><div id="tv" style="height:100%"></div></div>
+  <p class="mut" style="margin:8px 0 0"><b style="color:var(--ink)">Pour tracer sur le téléphone :</b> touche l'icône des outils à gauche du graphique (si elle est cachée, touche la petite flèche ›), choisis la <b style="color:var(--ink)">ligne horizontale</b> pour un support ou une résistance, ou la <b style="color:var(--ink)">ligne de tendance</b> pour relier deux creux. Touche ensuite le graphique pour la poser. Tes tracés peuvent disparaître quand tu fermes la page : c'est normal, c'est un brouillon d'entraînement.</p>
+</section>
+
+<style>
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;cursor:pointer;min-height:44px}
+.ck input{width:22px;height:22px;margin-top:2px;accent-color:#38d0ff}
+.ck small{display:block;color:var(--mut);font-size:13px}
+textarea{width:100%;min-height:140px;border-radius:10px;border:1px solid var(--line);background:#06112c;color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:10px}
+textarea:focus,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--achat);outline-offset:2px}
+</style>
+<section>
+  <div class="panel">
+    <h2 style="font-size:22px">Ma mission d'entraînement</h2>
+    <p class="mut" style="margin:4px 0 8px">Coche chaque étape quand tu l'as faite sur le graphique.</p>
+    <ul class="ck" id="ck"></ul>
+    <label for="notes" style="display:block;font:700 17px Rajdhani,sans-serif;margin:12px 0 6px">Mes notes et mes scénarios</label>
+    <textarea id="notes" placeholder="Exemple : l'or est en baisse en H4. Support vers 3 620, résistance vers 3 665. Si le prix casse 3 620…"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn" id="raz" type="button">Recommencer</button>
+      <span class="mut" id="etat" aria-live="polite" style="align-self:center"></span>
+    </div>
+    <p class="mut" style="margin:12px 0 0">Ensuite, fais une capture de ton graphique avec tes lignes et envoie-la à Claude avec tes notes, pour la correction.</p>
+  </div>
+</section>
+</div>
+
+<footer><section class="mut" style="text-align:center;font-size:13px">Outil d'apprentissage. Graphique TradingView en direct ; le prix peut différer légèrement de celui de ton courtier MT5.</section></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ACTIFS = [['XAU/USD','Or','OANDA:XAUUSD'],['EUR/USD','Euro / Dollar','OANDA:EURUSD'],['BTC/USD','Bitcoin','BITSTAMP:BTCUSD']];
+const UTS = [['M5','5'],['M15','15'],['M30','30'],['H1','60'],['H4','240'],['D1','D']];
+const ETAPES = [
+  ['dir','① La direction en D1 puis en H4','Monte, descend ou tourne en rond ?'],
+  ['vagues','② Les 3 derniers sommets et creux','Sont-ils de plus en plus hauts, ou de plus en plus bas ?'],
+  ['support','③ Tracer un support','Ligne horizontale sous des creux où le prix a rebondi.'],
+  ['resist','④ Tracer une résistance','Ligne horizontale au-dessus des sommets où le prix a buté.'],
+  ['prix','⑤ Où est le prix maintenant ?','Près du support, près de la résistance, ou au milieu ?'],
+  ['scen','⑥ Écrire deux scénarios','« Si le prix casse… alors… » et « S\u2019il est repoussé… alors… »'],
+  ['stop','⑦ Où sortir si j\u2019ai tort ?','Le stop se place juste de l\u2019autre côté de la zone.']];
+const lire = (k, d) => { try { const v = localStorage.getItem('etude-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem('etude-' + k, JSON.stringify(v)); } catch (e) {} };
+let sym = lire('sym', 'XAU/USD'), ut = lire('ut', '240'), coches = lire('coches', {});
+
+function boutons(){
+  $('actifs').innerHTML = ACTIFS.map(([s, n]) => `<button data-s="${s}" aria-pressed="${s === sym}">${s}<br><small style="font:600 12px Inter,sans-serif">${n}</small></button>`).join('');
+  $('uts').innerHTML = UTS.map(([l, v]) => `<button data-u="${v}" aria-pressed="${v === ut}">${l}</button>`).join('');
+}
+function liste(){
+  $('ck').innerHTML = ETAPES.map(([k, t, a]) => `<li><label><input type="checkbox" id="c-${k}" data-k="${k}" ${coches[k] ? 'checked' : ''}><span>${t}<small>${a}</small></span></label></li>`).join('');
+  const n = ETAPES.filter(([k]) => coches[k]).length;
+  $('etat').textContent = n === ETAPES.length ? 'Bravo, analyse complète ! Envoie-la à Claude.' : `${n} / ${ETAPES.length} étapes faites`;
+}
+let charge = null;
+function graphique(){
+  const tv = (ACTIFS.find(a => a[0] === sym) || ACTIFS[0])[2];
+  if (!charge) charge = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://s3.tradingview.com/tv.js'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  charge.then(() => {
+    $('tvbox').innerHTML = '<div id="tv" style="height:100%"></div>';
+    new TradingView.widget({container_id:'tv', symbol:tv, interval:ut, autosize:true, theme:'dark', style:'1', locale:'fr',
+      timezone:'Africa/Lagos', toolbar_bg:'#0a1838', hide_side_toolbar:false, allow_symbol_change:false,
+      withdateranges:true, save_image:true, details:false, hotlist:false, calendar:false});
+  }).catch(() => { charge = null; $('tvbox').innerHTML = '<p class="mut" style="padding:16px">Le graphique n’a pas pu se charger. Vérifie ta connexion, puis touche un bouton de marché pour réessayer.</p>'; });
+}
+$('actifs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sym = b.dataset.s; ecrire('sym', sym); boutons(); graphique(); });
+$('uts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ut = b.dataset.u; ecrire('ut', ut); boutons(); graphique(); });
+$('ck').addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; coches[k] = e.target.checked; ecrire('coches', coches); liste(); });
+$('notes').value = lire('notes', '');
+$('notes').addEventListener('input', () => ecrire('notes', $('notes').value));
+$('raz').addEventListener('click', () => { coches = {}; ecrire('coches', coches); $('notes').value = ''; ecrire('notes', ''); liste(); });
+boutons(); liste(); graphique();
+if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
