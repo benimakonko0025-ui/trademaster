@@ -177,6 +177,7 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
     <p class="mut" style="margin-top:0">Achat si score H1 ≥ 60 % + tendance de fond haussière (EMA 200) + ADX &gt; 20. Vente dans le cas inverse. Stop à 1,5 ATR, objectif à 3 ATR. Trades <b>fictifs</b> : rien n'est envoyé à MT5.</p>
     <div>Décision sur la dernière bougie H1 : <span class="signal" id="sig">…</span></div>
     <div id="ouvert"></div>
+    <div id="plan" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"></div>
   </div>
 </section>
 
@@ -317,6 +318,24 @@ function rendu(){
   }).join('');
 }
 
+const LOT = {'XAU/USD':[1,'0,01 lot = 1 once d’or'], 'EUR/USD':[1000,'0,01 lot = 1 000 €'], 'BTC/USD':[0.01,'0,01 lot = 0,01 bitcoin chez la plupart des courtiers']};
+function plan(d){
+  const c = d.confiance, h = d.h1; if (!c || !h || !d.prix) { $('plan').innerHTML = ''; return; }
+  const s = c.sens === 'ACHAT' ? 1 : -1, dec = d.dec ?? 2, e = d.prix, a = h.atr;
+  const sl = e - s * 1.5 * a, tp = e + s * 3 * a, f = v => v.toLocaleString('fr-FR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  const [mult, note] = LOT[sel] || [1, ''], risque = 1.5 * a * mult, gain = 3 * a * mult;
+  const ok = c.decision_v2 !== 'REFUSÉ', col = s > 0 ? A : V;
+  $('plan').innerHTML = `<h3 style="font:700 18px Rajdhani,sans-serif;margin:0 0 4px;letter-spacing:.03em">Plan du trade (règle 1,5 ATR / 3 ATR)</h3>
+    <p class="mut" style="margin:0 0 8px">${ok ? 'La règle accepte ce trade.' : 'Décision REFUSÉ : ces niveaux sont seulement <b>pour t’entraîner</b>, pas pour trader.'}
+    Calcul avec le prix actuel et l’ATR H1 = ${f(a)}.</p>
+    <div class="kv" style="opacity:${ok ? 1 : .75}">
+      <div>Sens<b style="color:${col}">${s > 0 ? 'Achat' : 'Vente'}</b></div>
+      <div>Entrée<b>${f(e)}</b></div>
+      <div>Stop loss<b style="color:#ff5d73">${f(sl)}</b>${s > 0 ? 'en dessous' : 'au-dessus'} à 1,5 ATR</div>
+      <div>Take profit<b style="color:${A}">${f(tp)}</b>${s > 0 ? 'au-dessus' : 'en dessous'} à 3 ATR</div>
+    </div>
+    <p class="mut" style="margin:8px 0 0">Avec 0,01 lot : risque ≈ <b style="color:var(--ink)">${risque.toFixed(2)} $</b>, gain visé ≈ <b style="color:var(--ink)">${gain.toFixed(2)} $</b> (${note}, à vérifier chez ton courtier). Spread non compris.</p>`;
+}
 function stats(j){
   const f = (j || []).filter(t => t.statut !== 'ouvert'), g = f.filter(t => t.R > 0), p = f.filter(t => t.R <= 0);
   const sg = g.reduce((s,t) => s + t.R, 0), sp = -p.reduce((s,t) => s + t.R, 0), tot = sg - sp;
@@ -359,6 +378,7 @@ function afficher(r){
   const s = d.regle.signal;
   $('sig').textContent = s; $('sig').style.color = s === 'ACHAT' ? A : s === 'VENTE' ? V : 'var(--mut)';
   const j = d.journal || [], o = j.find(t => t.statut === 'ouvert');
+  plan(d);
   $('ouvert').innerHTML = o ? `<div class="kv">
       <div>Trade fictif en cours<b style="color:${o.sens>0?A:V}">${o.sens>0?'Achat':'Vente'}</b></div>
       <div>Entrée<b>${o.entree}</b></div><div>Stop<b>${o.sl}</b></div><div>Objectif<b>${o.tp}</b></div></div>`
