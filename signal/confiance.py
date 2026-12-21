@@ -10,12 +10,13 @@ CONDITIONS = [  # (clé, texte, points, fait partie de V2)
     ("d1", "Le D1 penche dans le même sens", 10, False),
     ("volat", "Volatilité normale (ATR ni trop calme ni trop agité)", 10, False),
     ("heures", "Heures actives (Londres ou New York ouvert)", 10, False),
-    ("dollar", "Le dollar confirme (EUR/USD dans le même sens que l'or)", 10, False),
+    ("dollar", "Confirmation par un marché lié", 10, False),
 ]
 
 
-def calculer(ind_h1, achat_h1, achat_h4, achat_d1, achat_eur, heures_utc):
-    """Toutes les séries sont alignées sur les bougies H1. Renvoie (sens, points, table des conditions)."""
+def calculer(ind_h1, achat_h1, achat_h4, achat_d1, achat_conf, heures_utc, nom_conf=None):
+    """Séries alignées sur les bougies H1. achat_conf = score H1 du marché de confirmation (ou None).
+    Renvoie (sens, points sur 100, table des conditions, règle V2 remplie, liste des conditions utilisées)."""
     d = (achat_h1 >= 50).map({True: 1, False: -1})
     i = ind_h1
     hauss = (i.close > i.EMA200) & (i.EMA50 > i.EMA200)
@@ -29,8 +30,16 @@ def calculer(ind_h1, achat_h1, achat_h4, achat_d1, achat_eur, heures_utc):
     ok["d1"] = (achat_d1 - 50) * d > 0
     ok["volat"] = ratio.between(0.7, 1.8)
     ok["heures"] = pd.Series(heures_utc, index=ind_h1.index).between(7, 20)
-    ok["dollar"] = (achat_eur - 50) * d > 0
+    conds = []
+    for k, t, p, v in CONDITIONS:
+        if k == "dollar":
+            if achat_conf is None:
+                continue
+            t = f"{nom_conf} confirme (même sens)"
+            ok["dollar"] = (achat_conf - 50) * d > 0
+        conds.append((k, t, p, v))
     ok = ok.fillna(False).astype(bool)
-    points = sum(ok[k] * p for k, _, p, _ in CONDITIONS)
+    total = sum(p for _, _, p, _ in conds)
+    points = (sum(ok[k] * p for k, _, p, _ in conds) * 100 / total).round()
     v2 = ok["direction"] & ok["ema200"] & ok["adx"] & ((achat_h1 >= 60) | (achat_h1 <= 40))
-    return d, points, ok, v2
+    return d, points, ok, v2, conds

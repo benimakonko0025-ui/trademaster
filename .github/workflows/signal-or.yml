@@ -2,7 +2,7 @@ name: Signal or
 
 on:
   schedule:
-    - cron: "*/15 * * * 0-5"   # toutes les 15 min, du dimanche au vendredi (heure UTC)
+    - cron: "*/15 * * * *"   # toutes les 15 min, tous les jours (le week-end : bitcoin seulement)
   workflow_dispatch:            # bouton « Run workflow » pour lancer à la main
 
 permissions:

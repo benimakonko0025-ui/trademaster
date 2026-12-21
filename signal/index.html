@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal or</title>
-<meta name="claude:search" content="Tableau de bord d'apprentissage pour l'or (XAU/USD) dans le style d'un terminal de trading futuriste : un réseau de neurones animé relie onze indicateurs techniques à trois familles puis à un score achat/vente, en M15 et H1. Horloges des sessions Tokyo, Londres, New York, bandeau des marchés, barres « pourquoi », journal de trades fictifs et résultats du test sur le passé. Fond bleu nuit, lignes cyan et ambre lumineuses.">
+<meta name="claude:search" content="Tableau de bord d'apprentissage pour l'or (XAU/USD), l'EUR/USD et le bitcoin, dans le style d'un terminal de trading futuriste : un réseau de neurones animé relie onze indicateurs techniques à trois familles puis à un score achat/vente, en M15 et H1. Horloges des sessions Tokyo, Londres, New York, bandeau des marchés, barres « pourquoi », journal de trades fictifs et résultats du test sur le passé. Fond bleu nuit, lignes cyan et ambre lumineuses.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#040b1f">
 <link rel="icon" href="icon-192.png">
@@ -34,18 +34,23 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 .clock span{font-size:12px;color:var(--mut)}
 .clock.on{border-color:#38d0ff88;box-shadow:var(--glow)}
 .clock .st{font-size:12px;font-weight:600}
+.actifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.actifs button{min-height:52px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:700 16px Rajdhani,sans-serif;cursor:pointer;line-height:1.1}
+.actifs button small{display:block;font:600 12px Inter,sans-serif;margin-top:2px}
+.actifs button[aria-pressed=true]{color:#fff;border-color:var(--or);box-shadow:0 0 18px #f2c94c44}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:14px}
 .head h1{font-size:clamp(30px,7vw,44px)}
 .prix{font:700 clamp(36px,10vw,56px)/1 Rajdhani,sans-serif;color:var(--or);text-shadow:0 0 22px #f2c94c55}
 </style>
 <section>
   <div class="top">
-    <span class="tag">LE RÉSEAU NEURONAL · OR</span>
+    <span class="tag" id="badge">LE RÉSEAU NEURONAL</span>
     <span class="mut" id="maj">Chargement des données…</span>
   </div>
   <div class="clocks" id="clocks"></div>
+  <div class="actifs" id="actifs" role="group" aria-label="Choix du marché"></div>
   <div class="head">
-    <h1>XAU/USD</h1>
+    <h1 id="sym">XAU/USD</h1>
     <div class="prix" id="prix">…</div>
   </div>
   <p class="mut" style="margin:6px 0 0">Outil d'apprentissage · trades fictifs · pas un conseil d'investissement</p>
@@ -112,7 +117,8 @@ section{max-width:980px;margin:0 auto;padding:14px 14px}
 <section style="order:6">
   <h2>Le test sur le passé : ni magique, ni prouvé</h2>
   <div class="panel">
-    <p class="mut" style="margin:0">Mai à octobre 2026, bougies H1, frais compris. Résultat total en R.</p>
+    <p id="testActif" style="margin:0 0 10px;font-size:15px"></p>
+    <p class="mut" style="margin:0">Détail pour l'or — mai à octobre 2026, bougies H1, frais compris. Résultat total en R.</p>
     <div class="row"><span>Score seul</span><div class="bar" style="width:100%"></div><b>−29 R</b></div>
     <div class="row"><span>Règle V2</span><div class="bar" style="width:23%"></div><b>−7 R</b></div>
     <div class="row"><span>V2 + conf. ≥ 80</span><div class="bar" style="width:7%;background:var(--achat);box-shadow:0 0 12px #38d0ff55"></div><b>+2 R</b></div>
@@ -221,7 +227,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const date = s => new Date(s.endsWith('Z') ? s : s.replace(' ', 'T') + 'Z');
 const heure = s => date(s).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
 const A = '#38d0ff', V = '#ffb547';
-let data = null, ut = 'm15';
+let data = null, racine = null, ut = 'm15', sel = 'XAU/USD';
+try { sel = localStorage.getItem('signal-or-marche') || sel; } catch (e) {}
+const NOMS_COURTS = {'XAU/USD':'OR','EUR/USD':'EURO / DOLLAR','BTC/USD':'BITCOIN'};
+const TEST_ACTIF = {  // règle V2, du 27/05 au 21/12, frais compris
+  'XAU/USD':'Règle V2 sur l’or : H1 −1 R sur 231 trades, H4 +6 R sur 49 trades.',
+  'EUR/USD':'Règle V2 sur l’EUR/USD : H1 −13 R sur 201 trades, H4 +5 R sur 51 trades. Comme pour l’or, le H4 s’en sort mieux.',
+  'BTC/USD':'Règle V2 sur le bitcoin : H1 −4 R sur 193 trades, H4 −5 R sur 41 trades. Elle ne marche pas encore sur ce marché.'};
 const UTS = [['m5','M5','5 min'],['m15','M15','15 min'],['m30','M30','30 min'],['h1','H1','1 heure'],['h4','H4','4 heures'],['d1','D1','1 jour']];
 const TESTS = {  // test sur le passé, frais compris (en R = mise risquée)
   m5:'Test du 04/12 au 21/12 : score seul −110 R sur 470 trades, règle V2 −41 R. Trop de bruit et de frais : le pire de tous.',
@@ -294,7 +306,7 @@ function rendu(){
   if (!data) return;
   const b = data[ut]; if (!b) return;
   reseau(b);
-  $('test').textContent = TESTS[ut] || '';
+  $('test').textContent = sel === 'XAU/USD' ? (TESTS[ut] || '') : (TEST_ACTIF[sel] || '');
   $('detail').textContent = `Bougie fermée de ${heure(b.bougie)} · RSI ${b.rsi} · ADX ${b.adx} · ATR ${b.atr} $ · Le score = moyenne des ${b.indicateurs.length} entrées, sans poids caché.`;
   $('inds').innerHTML = b.indicateurs.map(i => {
     const w = Math.abs(i.valeur) * 50, pos = i.valeur >= 0, c = pos ? 'var(--achat)' : 'var(--vente)';
@@ -327,14 +339,22 @@ function confiance(d){
   }).join('');
 }
 
-function afficher(d){
+function afficher(r){
+  racine = r;
+  if (!r.actifs) { r = {ordre:['XAU/USD'], actifs:{'XAU/USD':r}, sessions:r.sessions, maj:r.maj, composition:r.composition}; racine = r; }
+  if (!r.actifs[sel]) sel = r.ordre[0];
+  const d = Object.assign({}, r, r.actifs[sel]);
+  if (!d.sessions) d.sessions = r.sessions;
   data = d;
+  $('actifs').innerHTML = r.ordre.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === sel}">${esc(s)}<small>${esc(r.actifs[s].nom || '')}</small></button>`).join('');
+  $('sym').textContent = sel; $('badge').textContent = 'LE RÉSEAU NEURONAL · ' + (NOMS_COURTS[sel] || sel);
+  $('testActif').textContent = TEST_ACTIF[sel] || '';
   confiance(d);
   $('perf').innerHTML = [['Règle V2', d.journal], ['V2 + confiance ≥ 80', d.journal80]].map(([n, j]) => {
     const s = stats(j); return `<tr><td>${n}</td><td>${s.n}</td><td>${s.reu}</td><td>${s.fp}</td><td>${s.tot}</td></tr>`;
   }).join('');
-  $('prix').textContent = d.prix ? d.prix.toLocaleString('fr-FR', {minimumFractionDigits:2}) + ' $' : '—';
-  $('maj').textContent = `Mis à jour ${heure(d.maj)} · marché ${d.marche}`;
+  $('prix').textContent = d.prix ? d.prix.toLocaleString('fr-FR', {minimumFractionDigits:d.dec ?? 2, maximumFractionDigits:d.dec ?? 2}) + (sel === 'EUR/USD' ? '' : ' $') : '—';
+  $('maj').textContent = `Mis à jour ${heure(r.maj)} · marché ${d.marche || 'ouvert'}`;
   horloges();
   const s = d.regle.signal;
   $('sig').textContent = s; $('sig').style.color = s === 'ACHAT' ? A : s === 'VENTE' ? V : 'var(--mut)';
@@ -352,8 +372,8 @@ function afficher(d){
     <td style="color:${t.sens>0?A:V}">${t.sens>0?'Achat':'Vente'}</td><td>${t.entree}</td>
     <td>${t.statut === 'ouvert' ? 'en cours' : esc(t.statut) + ' (' + (t.R>0?'+':'') + t.R + ' R)'}</td></tr>`).join('')
     || '<tr><td colspan="4" class="mut">Pas encore de trade. La règle attend un signal net.</td></tr>';
-  const m = [{symbole:'XAU/USD', prix:d.prix, variation:null}, ...(d.marches || [])];
-  const item = x => `<span>${esc(x.symbole)} <b style="color:var(--ink)">${Number(x.prix).toLocaleString('fr-FR')}</b>${x.variation == null ? '' :
+  const m = r.ordre.map(s => r.actifs[s]);
+  const item = x => `<span>${esc(x.symbole)} <b style="color:var(--ink)">${Number(x.prix).toLocaleString('fr-FR', {maximumFractionDigits: x.dec ?? 2})}</b>${x.variation == null ? '' :
     ` <b style="color:${x.variation >= 0 ? A : V}">${x.variation > 0 ? '+' : ''}${x.variation} %</b>`}</span>`;
   const ligne = m.map(item).join('');
   $('tick').innerHTML = ligne + ligne + ligne + ligne;
@@ -371,6 +391,11 @@ async function charger(){
 function onglets(){
   $('tabs').innerHTML = UTS.map(([k, c, l]) => `<button data-k="${k}" aria-pressed="${k === ut}" title="${l}" ${data && !data[k] ? 'disabled' : ''}>${c}</button>`).join('');
 }
+$('actifs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !racine) return;
+  sel = b.dataset.s; try { localStorage.setItem('signal-or-marche', sel); } catch (x) {}
+  afficher(racine);
+});
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   ut = b.dataset.k; onglets(); rendu();
