@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T01:46Z",
+ "maj": "2026-12-27T08:03Z",
  "sessions": {
   "Tokyo": false,
   "Londres": false,
@@ -1009,187 +1009,49 @@
    "symbole": "BTC/USD",
    "nom": "Bitcoin",
    "dec": 2,
-   "prix": 49292.55,
-   "variation": -1.25,
+   "prix": 49610.6,
+   "variation": 0.77,
    "marche": "ouvert",
    "m5": {
-    "achat": 42.0,
+    "achat": 85.0,
     "familles": {
-     "Tendance": -0.13,
-     "Élan": -0.18,
-     "Position": -0.17
+     "Tendance": 0.78,
+     "Élan": 0.7,
+     "Position": 0.59
     },
-    "bougie": "2026-12-27 01:40:00",
-    "rsi": 48.7,
-    "adx": 13.6,
-    "atr": 64.834163,
+    "bougie": "2026-12-27 07:55:00",
+    "rsi": 65.9,
+    "adx": 43.3,
+    "atr": 77.015827,
     "indicateurs": [
      {
       "nom": "RSI 14",
-      "valeur": -0.05,
+      "valeur": 0.63,
       "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
      },
      {
       "nom": "MACD",
-      "valeur": -0.24,
+      "valeur": 0.67,
       "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
      },
      {
       "nom": "ADX / DI",
-      "valeur": 0.01,
+      "valeur": 0.55,
       "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
      },
      {
       "nom": "Stochastique",
-      "valeur": -0.11,
+      "valeur": 0.42,
       "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
      },
      {
       "nom": "Bollinger %B",
-      "valeur": -0.22,
+      "valeur": 0.66,
       "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
      },
      {
       "nom": "EMA 20/50",
-      "valeur": -0.24,
-      "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
-     },
-     {
-      "nom": "Tendance EMA200",
-      "valeur": -0.4,
-      "aide": "Prix au-dessus de la moyenne 200 = tendance de fond haussière."
-     },
-     {
-      "nom": "CCI 20",
-      "valeur": -0.25,
-      "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
-     },
-     {
-      "nom": "Élan 10",
-      "valeur": -0.18,
-      "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
-     },
-     {
-      "nom": "Structure 20",
-      "valeur": -0.17,
-      "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
-     },
-     {
-      "nom": "Tendance UT sup",
-      "valeur": 0.11,
-      "aide": "Le score moyen de l'unité de temps au-dessus (H1 pour le M15)."
-     }
-    ]
-   },
-   "m15": {
-    "achat": 54.6,
-    "familles": {
-     "Tendance": 0.08,
-     "Élan": 0.04,
-     "Position": 0.17
-    },
-    "bougie": "2026-12-27 01:30:00",
-    "rsi": 47.6,
-    "adx": 12.1,
-    "atr": 120.906279,
-    "indicateurs": [
-     {
-      "nom": "RSI 14",
-      "valeur": -0.1,
-      "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
-     },
-     {
-      "nom": "MACD",
-      "valeur": 0.03,
-      "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
-     },
-     {
-      "nom": "ADX / DI",
-      "valeur": -0.02,
-      "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
-     },
-     {
-      "nom": "Stochastique",
-      "valeur": 0.23,
-      "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
-     },
-     {
-      "nom": "Bollinger %B",
-      "valeur": -0.01,
-      "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
-     },
-     {
-      "nom": "EMA 20/50",
-      "valeur": -0.15,
-      "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
-     },
-     {
-      "nom": "Tendance EMA200",
-      "valeur": 0.4,
-      "aide": "Prix au-dessus de la moyenne 200 = tendance de fond haussière."
-     },
-     {
-      "nom": "CCI 20",
-      "valeur": 0.04,
-      "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
-     },
-     {
-      "nom": "Élan 10",
-      "valeur": 0.21,
-      "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
-     },
-     {
-      "nom": "Structure 20",
-      "valeur": 0.29,
-      "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
-     },
-     {
-      "nom": "Tendance UT sup",
-      "valeur": 0.11,
-      "aide": "Le score moyen de l'unité de temps au-dessus (H1 pour le M15)."
-     }
-    ]
-   },
-   "m30": {
-    "achat": 48.4,
-    "familles": {
-     "Tendance": 0.24,
-     "Élan": -0.24,
-     "Position": -0.12
-    },
-    "bougie": "2026-12-27 01:00:00",
-    "rsi": 49.0,
-    "adx": 10.4,
-    "atr": 191.443089,
-    "indicateurs": [
-     {
-      "nom": "RSI 14",
-      "valeur": -0.04,
-      "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
-     },
-     {
-      "nom": "MACD",
-      "valeur": -0.24,
-      "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
-     },
-     {
-      "nom": "ADX / DI",
-      "valeur": -0.01,
-      "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
-     },
-     {
-      "nom": "Stochastique",
-      "valeur": -0.06,
-      "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
-     },
-     {
-      "nom": "Bollinger %B",
-      "valeur": -0.22,
-      "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
-     },
-     {
-      "nom": "EMA 20/50",
-      "valeur": -0.08,
+      "valeur": 0.84,
       "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
      },
      {
@@ -1199,150 +1061,288 @@
      },
      {
       "nom": "CCI 20",
-      "valeur": -0.43,
+      "valeur": 0.61,
       "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
      },
      {
       "nom": "Élan 10",
-      "valeur": -0.26,
+      "valeur": 0.88,
       "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
      },
      {
       "nom": "Structure 20",
-      "valeur": -0.08,
+      "valeur": 0.68,
       "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
      },
      {
       "nom": "Tendance UT sup",
-      "valeur": 0.11,
+      "valeur": 0.79,
+      "aide": "Le score moyen de l'unité de temps au-dessus (H1 pour le M15)."
+     }
+    ]
+   },
+   "m15": {
+    "achat": 85.8,
+    "familles": {
+     "Tendance": 0.44,
+     "Élan": 0.92,
+     "Position": 0.81
+    },
+    "bougie": "2026-12-27 07:45:00",
+    "rsi": 69.8,
+    "adx": 19.7,
+    "atr": 114.3893,
+    "indicateurs": [
+     {
+      "nom": "RSI 14",
+      "valeur": 0.79,
+      "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
+     },
+     {
+      "nom": "MACD",
+      "valeur": 0.96,
+      "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
+     },
+     {
+      "nom": "ADX / DI",
+      "valeur": 0.42,
+      "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
+     },
+     {
+      "nom": "Stochastique",
+      "valeur": 0.71,
+      "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
+     },
+     {
+      "nom": "Bollinger %B",
+      "valeur": 1.0,
+      "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
+     },
+     {
+      "nom": "EMA 20/50",
+      "valeur": 0.33,
+      "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
+     },
+     {
+      "nom": "Tendance EMA200",
+      "valeur": 0.94,
+      "aide": "Prix au-dessus de la moyenne 200 = tendance de fond haussière."
+     },
+     {
+      "nom": "CCI 20",
+      "valeur": 1.0,
+      "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
+     },
+     {
+      "nom": "Élan 10",
+      "valeur": 0.92,
+      "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
+     },
+     {
+      "nom": "Structure 20",
+      "valeur": 0.74,
+      "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
+     },
+     {
+      "nom": "Tendance UT sup",
+      "valeur": 0.06,
+      "aide": "Le score moyen de l'unité de temps au-dessus (H1 pour le M15)."
+     }
+    ]
+   },
+   "m30": {
+    "achat": 81.2,
+    "familles": {
+     "Tendance": 0.34,
+     "Élan": 0.8,
+     "Position": 0.77
+    },
+    "bougie": "2026-12-27 07:30:00",
+    "rsi": 64.5,
+    "adx": 16.4,
+    "atr": 167.839544,
+    "indicateurs": [
+     {
+      "nom": "RSI 14",
+      "valeur": 0.58,
+      "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
+     },
+     {
+      "nom": "MACD",
+      "valeur": 0.8,
+      "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
+     },
+     {
+      "nom": "ADX / DI",
+      "valeur": 0.3,
+      "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
+     },
+     {
+      "nom": "Stochastique",
+      "valeur": 0.51,
+      "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
+     },
+     {
+      "nom": "Bollinger %B",
+      "valeur": 1.0,
+      "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
+     },
+     {
+      "nom": "EMA 20/50",
+      "valeur": -0.0,
+      "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
+     },
+     {
+      "nom": "Tendance EMA200",
+      "valeur": 0.99,
+      "aide": "Prix au-dessus de la moyenne 200 = tendance de fond haussière."
+     },
+     {
+      "nom": "CCI 20",
+      "valeur": 1.0,
+      "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
+     },
+     {
+      "nom": "Élan 10",
+      "valeur": 0.82,
+      "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
+     },
+     {
+      "nom": "Structure 20",
+      "valeur": 0.8,
+      "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
+     },
+     {
+      "nom": "Tendance UT sup",
+      "valeur": 0.06,
       "aide": "Le score moyen de l'unité de temps au-dessus (H1 pour le M15)."
      }
     ]
    },
    "h1": {
-    "achat": 55.5,
+    "achat": 77.9,
     "familles": {
-     "Tendance": 0.48,
-     "Élan": -0.08,
-     "Position": -0.01
+     "Tendance": 0.5,
+     "Élan": 0.57,
+     "Position": 0.6
     },
-    "bougie": "2026-12-27 00:00:00",
-    "rsi": 46.7,
-    "adx": 10.9,
-    "atr": 302.428908,
+    "bougie": "2026-12-27 07:00:00",
+    "rsi": 58.1,
+    "adx": 10.1,
+    "atr": 268.622045,
     "indicateurs": [
      {
       "nom": "RSI 14",
-      "valeur": -0.13,
+      "valeur": 0.32,
       "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
      },
      {
       "nom": "MACD",
-      "valeur": -0.14,
+      "valeur": 0.33,
       "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
      },
      {
       "nom": "ADX / DI",
-      "valeur": -0.01,
+      "valeur": 0.11,
       "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
      },
      {
       "nom": "Stochastique",
-      "valeur": 0.02,
+      "valeur": 0.13,
       "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
      },
      {
       "nom": "Bollinger %B",
-      "valeur": -0.12,
+      "valeur": 1.0,
       "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
      },
      {
       "nom": "EMA 20/50",
-      "valeur": 0.48,
+      "valeur": 0.4,
       "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
      },
      {
       "nom": "Tendance EMA200",
-      "valeur": 0.98,
+      "valeur": 1.0,
       "aide": "Prix au-dessus de la moyenne 200 = tendance de fond haussière."
      },
      {
       "nom": "CCI 20",
-      "valeur": 0.11,
+      "valeur": 1.0,
       "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
      },
      {
       "nom": "Élan 10",
-      "valeur": -0.15,
+      "valeur": 0.62,
       "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
      },
      {
       "nom": "Structure 20",
-      "valeur": 0.06,
+      "valeur": 0.68,
       "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
      }
     ]
    },
    "h4": {
-    "achat": 53.4,
+    "achat": 56.4,
     "familles": {
-     "Tendance": 0.11,
-     "Élan": -0.05,
-     "Position": 0.19
+     "Tendance": 0.13,
+     "Élan": 0.06,
+     "Position": 0.21
     },
-    "bougie": "2026-12-26 20:00:00",
-    "rsi": 57.8,
-    "adx": 41.3,
-    "atr": 867.328063,
+    "bougie": "2026-12-27 04:00:00",
+    "rsi": 59.8,
+    "adx": 41.0,
+    "atr": 805.256952,
     "indicateurs": [
      {
       "nom": "RSI 14",
-      "valeur": 0.31,
+      "valeur": 0.39,
       "aide": "Force des hausses face aux baisses sur 14 bougies. Au-dessus de 50 : les acheteurs dominent."
      },
      {
       "nom": "MACD",
-      "valeur": -0.46,
+      "valeur": -0.54,
       "aide": "Écart entre une moyenne rapide et une lente. Positif et en hausse : l'élan est acheteur."
      },
      {
       "nom": "ADX / DI",
-      "valeur": 0.37,
+      "valeur": 0.4,
       "aide": "L'ADX mesure la force de la tendance (au-dessus de 25 = nette), DI+ et DI- son sens."
      },
      {
       "nom": "Stochastique",
-      "valeur": 0.02,
+      "valeur": -0.1,
       "aide": "Où se trouve le prix entre le plus bas et le plus haut des 14 dernières bougies."
      },
      {
       "nom": "Bollinger %B",
-      "valeur": 0.22,
+      "valeur": 0.3,
       "aide": "Position du prix dans les bandes de Bollinger : 1 = bande haute, 0 = bande basse."
      },
      {
       "nom": "EMA 20/50",
-      "valeur": 0.83,
+      "valeur": 0.85,
       "aide": "Moyenne courte au-dessus de la longue = tendance courte haussière."
      },
      {
       "nom": "Tendance EMA200",
-      "valeur": -0.88,
+      "valeur": -0.85,
       "aide": "Prix au-dessus de la moyenne 200 = tendance de fond haussière."
      },
      {
       "nom": "CCI 20",
-      "valeur": 0.22,
+      "valeur": 0.32,
       "aide": "Écart du prix à sa moyenne. Très positif = poussée acheteuse forte."
      },
      {
       "nom": "Élan 10",
-      "valeur": -0.28,
+      "valeur": 0.09,
       "aide": "Combien le prix a bougé sur 10 bougies, mesuré en ATR."
      },
      {
       "nom": "Structure 20",
-      "valeur": 0.33,
+      "valeur": 0.43,
       "aide": "Position du prix dans le canal des 20 dernières bougies (haut = +1, bas = -1)."
      }
     ]
@@ -1357,7 +1357,7 @@
     "bougie": "2026-12-26 00:00:00",
     "rsi": 47.7,
     "adx": 32.8,
-    "atr": 2739.367232,
+    "atr": 2739.368107,
     "indicateurs": [
      {
       "nom": "RSI 14",
@@ -1412,14 +1412,14 @@
     ]
    },
    "confiance": {
-    "points": 44,
+    "points": 78,
     "sens": "ACHAT",
     "decision_v2": "REFUSÉ",
     "decision_80": "REFUSÉ",
     "conditions": [
      {
       "texte": "Score H1 net (≥ 60 % ou ≤ 40 %)",
-      "ok": false,
+      "ok": true,
       "points": 20,
       "v2": true
      },
@@ -1455,7 +1455,7 @@
      },
      {
       "texte": "Heures actives (Londres ou New York ouvert)",
-      "ok": false,
+      "ok": true,
       "points": 10,
       "v2": false
      }
